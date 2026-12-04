@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Right Doc - Find the Right Doctor</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= PATIENT LOGIN PAGE ================= -->
+
+    <section id="login" class="page active">
+
+        <div class="auth-container">
+
+            <div class="auth-card">
+
+                <div class="logo-big">🩺</div>
+
+                <h1>Right Doc</h1>
+
+                <p class="auth-subtitle">
+                    Find the right doctor for your needs.
+                </p>
+
+                <h2>Patient Login</h2>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                >
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                >
+
+                <button
+                    class="primary-btn full-btn"
+                    onclick="loginPatient()"
+                >
+                    Login
+                </button>
+
+                <p id="loginError" class="error"></p>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <button onclick="showPage('register')">
+                        Create Account
+                    </button>
+                </p>
+
+                <div class="portal-switch-box">
+                    <p>Are you a healthcare specialist?</p>
+                    <button class="secondary-btn" onclick="openDoctorPortal()">
+                        👨‍⚕️ Doctor Login / Portal
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PATIENT REGISTER PAGE ================= -->
+
+    <section id="register" class="page">
+
+        <div class="auth-container">
+
+            <div class="auth-card">
+
+                <div class="logo-big">🩺</div>
+
+                <h1>Create Account</h1>
+
+                <p class="auth-subtitle">
+                    Register as a patient.
+                </p>
+
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Full Name"
+                >
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Email"
+                >
+
+                <input
+                    type="tel"
+                    id="registerPhone"
+                    placeholder="Mobile Number"
+                >
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create Password"
+                >
+
+                <input
+                    type="password"
+                    id="registerConfirmPassword"
+                    placeholder="Confirm Password"
+                >
+
+                <button
+                    class="primary-btn full-btn"
+                    onclick="registerPatient()"
+                >
+                    Create Account
+                </button>
+
+                <p id="registerError" class="error"></p>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <button onclick="showPage('login')">
+                        Login
+                    </button>
+                </p>
+
+                <div class="portal-switch-box">
+                    <p>Are you a doctor?</p>
+                    <button class="secondary-btn" onclick="showPage('doctor-register')">
+                        👨‍⚕️ Register as a Doctor
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DOCTOR LOGIN PAGE ================= -->
+
+    <section id="doctor-login" class="page">
+
+        <div class="auth-container">
+
+            <div class="auth-card">
+
+                <div class="logo-big">👨‍⚕️</div>
+
+                <h1>Doctor Portal</h1>
+
+                <p class="auth-subtitle">
+                    Sign in to manage your appointments & patients.
+                </p>
+
+                <h2>Doctor Login</h2>
+
+                <input
+                    type="email"
+                    id="doctorLoginEmail"
+                    placeholder="Doctor registered email"
+                >
+
+                <input
+                    type="password"
+                    id="doctorLoginPassword"
+                    placeholder="Doctor password"
+                >
+
+                <button
+                    class="primary-btn full-btn"
+                    onclick="loginDoctor()"
+                >
+                    Sign In to Doctor Dashboard
+                </button>
+
+                <p id="doctorLoginError" class="error"></p>
+
+                <p class="auth-switch">
+                    New doctor?
+                    <button onclick="showPage('doctor-register')">
+                        Register Here
+                    </button>
+                </p>
+
+                <div class="portal-switch-box">
+                    <p>Looking for healthcare?</p>
+                    <button class="secondary-btn" onclick="showPage('login')">
+                        🩺 Go to Patient Login
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DOCTOR REGISTRATION PAGE ================= -->
+
+    <section id="doctor-register" class="page">
+
+        <div class="auth-container">
+
+            <div class="auth-card doctor-reg-card">
+
+                <div class="logo-big">👨‍⚕️</div>
+
+                <h1>Doctor Registration</h1>
+
+                <p class="auth-subtitle">
+                    Register as a doctor on Right Doc to consult patients.
+                </p>
+
+                <div class="reg-form-grid">
+
+                    <div>
+                        <label class="input-label">Full Name *</label>
+                        <input
+                            type="text"
+                            id="docRegName"
+                            placeholder="e.g. Dr. Ramesh Kulkarni"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="input-label">Email Address *</label>
+                        <input
+                            type="email"
+                            id="docRegEmail"
+                            placeholder="e.g. doctor@hospital.com"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="input-label">Phone Number *</label>
+                        <input
+                            type="tel"
+                            id="docRegPhone"
+                            placeholder="e.g. 9845012345"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="input-label">Medical Degree *</label>
+                        <select id="docRegDegree">
+                            <option value="">Select Medical Degree</option>
+                            <option value="MBBS">MBBS</option>
+                            <option value="MBBS, MD">MBBS, MD</option>
+                            <option value="MBBS, MS">MBBS, MS</option>
+                            <option value="MBBS, DNB">MBBS, DNB</option>
+                            <option value="BHMS">BHMS</option>
+                            <option value="BAMS">BAMS</option>
+                            <option value="BDS">BDS</option>
+                            <option value="BDS, MDS">BDS, MDS</option>
+                            <option value="BPT">BPT</option>
+                            <option value="DM">DM</option>
+                            <option value="MCh">MCh</option>
+                            <option value="Other">Other Relevant Degree</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="input-label">Specialization *</label>
+                        <select id="docRegSpecialization">
+                            <option value="">Select Specialization</option>
+                            <option value="Cardiologist">Cardiologist (Heart)</option>
+                            <option value="Dermatologist">Dermatologist (Skin, Hair)</option>
+                            <option value="Neurologist">Neurologist (Brain, Nerves)</option>
+                            <option value="Orthopedic">Orthopedic (Bones, Joints)</option>
+                            <option value="Gynecologist">Gynecologist (Women's Health)</option>
+                            <option value="Pediatrician">Pediatrician (Children)</option>
+                            <option value="General Physician">General Physician (General Health)</option>
+                            <option value="Psychiatrist">Psychiatrist (Mental Health)</option>
+                            <option value="ENT Specialist">ENT Specialist (Ear, Nose, Throat)</option>
+                            <option value="Ophthalmologist">Ophthalmologist (Eye)</option>
+                            <option value="Dentist">Dentist (Teeth, Oral)</option>
+                            <option value="Endocrinologist">Endocrinologist (Hormones, Diabetes)</option>
+                            <option value="Gastroenterologist">Gastroenterologist (Stomach, Digestion)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="input-label">Years of Experience *</label>
+                        <input
+                            type="text"
+                            id="docRegExperience"
+                            placeholder="e.g. 10 Years"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="input-label">Currently Working Hospital Name *</label>
+                        <input
+                            type="text"
+                            id="docRegHospitalName"
+                            placeholder="e.g. KLE Hospital / Civil Hospital"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="input-label">Hospital Location *</label>
+                        <input
+                            type="text"
+                            id="docRegHospitalLocation"
+                            placeholder="e.g. Belagavi"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="input-label">Hospital Contact Number (Optional)</label>
+                        <input
+                            type="tel"
+                            id="docRegHospitalPhone"
+                            placeholder="e.g. 0831-2401122"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="input-label">Password *</label>
+                        <input
+                            type="password"
+                            id="docRegPassword"
+                            placeholder="Create password"
+                        >
+                    </div>
+
+                    <div class="full-col">
+                        <label class="input-label">Confirm Password *</label>
+                        <input
+                            type="password"
+                            id="docRegConfirmPassword"
+                            placeholder="Confirm password"
+                        >
+                    </div>
+
+                </div>
+
+                <button
+                    class="primary-btn full-btn"
+                    onclick="registerDoctor()"
+                >
+                    Complete Doctor Registration
+                </button>
+
+                <p id="docRegError" class="error"></p>
+
+                <p class="auth-switch">
+                    Already registered?
+                    <button onclick="showPage('doctor-login')">
+                        Doctor Login
+                    </button>
+                </p>
+
+                <div class="portal-switch-box">
+                    <button class="secondary-btn" onclick="showPage('login')">
+                        🩺 Go to Patient Login
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PATIENT NAVBAR ================= -->
+
+    <header id="mainNavbar" class="navbar">
+
+        <div
+            class="logo"
+            onclick="showPage('dashboard')"
+        >
+            🩺 Right Doc
+        </div>
+
+        <nav>
+
+            <button onclick="showPage('dashboard')">
+                Home
+            </button>
+
+            <button onclick="showPage('appointments')">
+                Appointments
+            </button>
+
+            <button onclick="showPage('history')">
+                Medical History
+            </button>
+
+            <button
+                class="nav-btn"
+                onclick="showPage('symptoms')"
+            >
+                Find Doctor
+            </button>
+
+            <button
+                id="docPortalHeaderBtn"
+                class="doc-portal-btn"
+                onclick="openDoctorPortal()"
+            >
+                👨‍⚕️ Doctor Portal
+            </button>
+
+            <button
+                class="logout-btn"
+                onclick="logoutPatient()"
+            >
+                Logout
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= PATIENT DASHBOARD ================= -->
+
+    <section id="dashboard" class="page">
+
+        <div class="dashboard-container">
+
+            <div class="dashboard-welcome">
+
+                <p class="small-title">
+                    PATIENT DASHBOARD
+                </p>
+
+                <h1>
+                    Welcome,
+                    <span id="patientName"></span>
+                    👋
+                </h1>
+
+                <p>
+                    Find the right doctor and manage your healthcare information.
+                </p>
+
+            </div>
+
+
+            <div class="dashboard-cards">
+
+                <div class="dashboard-card">
+
+                    <div class="feature-icon">🔍</div>
+
+                    <h2>Find a Doctor</h2>
+
+                    <p>
+                        Enter your symptoms and find an appropriate specialist.
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        onclick="showPage('symptoms')"
+                    >
+                        Find Doctor
+                    </button>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <div class="feature-icon">📅</div>
+
+                    <h2>My Appointments</h2>
+
+                    <p>
+                        View your booked doctor appointments.
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        onclick="showPage('appointments')"
+                    >
+                        View Appointments
+                    </button>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <div class="feature-icon">📋</div>
+
+                    <h2>Medical History</h2>
+
+                    <p>
+                        View and manage your medical history.
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        onclick="showPage('history')"
+                    >
+                        View History
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="patient-info-card">
+
+                <h2>My Information</h2>
+
+                <p>
+                    <strong>Name:</strong>
+                    <span id="dashboardName"></span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span id="dashboardEmail"></span>
+                </p>
+
+                <p>
+                    <strong>Mobile:</strong>
+                    <span id="dashboardPhone"></span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SYMPTOMS PAGE (MAIN RECOMMENDATION FEATURE) ================= -->
+
+    <section id="symptoms" class="page">
+
+        <div class="center-container">
+
+            <div class="form-card">
+
+                <div class="page-icon">🩺</div>
+
+                <h1>What are your symptoms?</h1>
+
+                <p>
+                    Tell us what you are experiencing.
+                </p>
+
+                <textarea
+                    id="symptomInput"
+                    placeholder="Example: I have a broken hand and severe pain..."
+                ></textarea>
+
+                <button
+                    class="primary-btn full-btn"
+                    onclick="findSpecialist()"
+                >
+                    Find Specialist
+                </button>
+
+                <p id="symptomError" class="error"></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= RECOMMENDATION PAGE ================= -->
+
+    <section id="recommendation" class="page">
+
+        <div class="center-container">
+
+            <div class="recommendation-card">
+
+                <div class="page-icon">🤖</div>
+
+                <h1>Recommended Specialist</h1>
+
+                <div class="specialist-box">
+
+                    <h2 id="specialistName">
+                        General Physician
+                    </h2>
+
+                    <p id="recommendationText">
+                        Based on your symptoms, we recommend consulting this specialist.
+                    </p>
+
+                </div>
+
+                <p class="disclaimer">
+                    This recommendation is for guidance only.
+                    A doctor makes the final medical decision.
+                </p>
+
+                <button
+                    class="primary-btn"
+                    onclick="showDoctors()"
+                >
+                    View Doctors →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DOCTORS PAGE ================= -->
+
+    <section id="doctors" class="page">
+
+        <div class="content-container">
+
+            <div class="section-title">
+
+                <p class="small-title">
+                    OUR DOCTORS
+                </p>
+
+                <h1 id="doctorsTitle">
+                    Recommended Doctors
+                </h1>
+
+                <p>
+                    Choose a doctor for your consultation.
+                </p>
+
+            </div>
+
+            <div
+                id="doctorList"
+                class="doctor-grid"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DOCTOR PROFILE (PATIENT VIEW) ================= -->
+
+    <section id="doctor-profile" class="page">
+
+        <div class="center-container">
+
+            <div class="profile-card">
+
+                <div class="large-doctor-icon">
+                    👨‍⚕️
+                </div>
+
+                <h1 id="profileName">
+                    Doctor Name
+                </h1>
+
+                <h3 id="profileSpecialization">
+                    Specialist
+                </h3>
+
+                <p id="profileDegree" class="doctor-degree-badge"></p>
+
+                <div
+                    class="rating"
+                    id="profileRating"
+                >
+                    ⭐ 4.8
+                </div>
+
+                <div class="profile-details">
+
+                    <p>
+                        <strong>Experience:</strong>
+                        <span id="profileExperience"></span>
+                    </p>
+
+                    <p>
+                        <strong>Hospital:</strong>
+                        <span id="profileHospital"></span>
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        <span id="profileLocation"></span>
+                    </p>
+
+                    <p id="profilePhoneContainer">
+                        <strong>Doctor Phone:</strong>
+                        <span id="profilePhone"></span>
+                    </p>
+
+                    <p id="profileHospPhoneContainer">
+                        <strong>Hospital Contact:</strong>
+                        <span id="profileHospPhone"></span>
+                    </p>
+
+                </div>
+
+                <p
+                    id="profileAbout"
+                    class="about"
+                ></p>
+
+                <button
+                    class="primary-btn"
+                    onclick="openBooking()"
+                >
+                    Book Appointment
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= BOOKING PAGE ================= -->
+
+    <section id="booking" class="page">
+
+        <div class="center-container">
+
+            <div class="form-card">
+
+                <div class="page-icon">📅</div>
+
+                <h1>Book Appointment</h1>
+
+                <p id="bookingDoctor" class="booking-doctor-banner">
+                    Doctor Name
+                </p>
+
+                <label for="appointmentAge">
+                    Patient Age
+                </label>
+
+                <input
+                    type="number"
+                    id="appointmentAge"
+                    min="1"
+                    max="120"
+                    placeholder="Enter patient age (e.g. 28)"
+                >
+
+                <label for="appointmentDate">
+                    Select Date
+                </label>
+
+                <input
+                    type="date"
+                    id="appointmentDate"
+                >
+
+                <label for="appointmentTime">
+                    Select Time
+                </label>
+
+                <select id="appointmentTime">
+
+                    <option value="">
+                        Choose a time
+                    </option>
+
+                    <option value="10:00 AM">
+                        10:00 AM
+                    </option>
+
+                    <option value="11:00 AM">
+                        11:00 AM
+                    </option>
+
+                    <option value="02:00 PM">
+                        02:00 PM
+                    </option>
+
+                    <option value="04:00 PM">
+                        04:00 PM
+                    </option>
+
+                </select>
+
+                <label for="appointmentReason">
+                    Statement / Symptoms / Health Problem
+                </label>
+
+                <textarea
+                    id="appointmentReason"
+                    rows="3"
+                    placeholder="Describe your symptoms, health problem, or the purpose of this appointment..."
+                ></textarea>
+
+                <button
+                    class="primary-btn full-btn"
+                    onclick="confirmBooking()"
+                >
+                    Confirm Booking
+                </button>
+
+                <p
+                    id="bookingError"
+                    class="error"
+                ></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CONFIRMATION ================= -->
+
+    <section id="confirmation" class="page">
+
+        <div class="center-container">
+
+            <div class="confirmation-card">
+
+                <div class="success-icon">
+                    ✅
+                </div>
+
+                <h1>Booking Confirmed</h1>
+
+                <p>
+                    Your appointment has been successfully booked with the doctor.
+                </p>
+
+                <div class="booking-summary">
+
+                    <h2 id="confirmationDoctor">
+                        Doctor Name
+                    </h2>
+
+                    <p id="confirmationSpecialization">
+                        Specialist
+                    </p>
+
+                    <p>
+                        📅
+                        <strong id="confirmationDate"></strong>
+                    </p>
+
+                    <p>
+                        🕐
+                        <strong id="confirmationTime"></strong>
+                    </p>
+
+                </div>
+
+                <button
+                    class="primary-btn"
+                    onclick="showPage('appointments')"
+                >
+                    My Appointments
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PATIENT APPOINTMENTS ================= -->
+
+    <section id="appointments" class="page">
+
+        <div class="content-container">
+
+            <div class="section-title">
+
+                <p class="small-title">
+                    MY CARE
+                </p>
+
+                <h1>My Appointments</h1>
+
+                <p>
+                    View your booked doctor appointments.
+                </p>
+
+            </div>
+
+            <div id="appointmentList"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PATIENT MEDICAL HISTORY ================= -->
+
+    <section id="history" class="page">
+
+        <div class="center-container">
+
+            <div class="history-card">
+
+                <div class="page-icon">📋</div>
+
+                <h1>Medical History</h1>
+
+                <p>
+                    Your personal medical records and conditions.
+                </p>
+
+                <textarea
+                    id="historyInput"
+                    placeholder="Example: Asthma - Inhaler prescribed, Blood Pressure"
+                ></textarea>
+
+                <button
+                    class="primary-btn full-btn"
+                    onclick="addHistory()"
+                >
+                    Add Medical History
+                </button>
+
+                <div
+                    id="historyList"
+                    class="history-list"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= COMPLETE DOCTOR DASHBOARD ================= -->
+
+    <section id="doctor-dashboard" class="page">
+
+        <div class="doc-dashboard-wrapper">
+
+            <!-- Sidebar -->
+            <aside class="doc-sidebar" id="doctorSidebar">
+
+                <div class="doc-sidebar-header">
+                    <div class="doc-sidebar-logo">🩺 Right Doc</div>
+                    <div class="doc-badge-card">
+                        <div class="doc-badge-avatar">👨‍⚕️</div>
+                        <div class="doc-badge-details">
+                            <h4 id="sideDoctorName">Dr. Doctor Name</h4>
+                            <p id="sideDoctorSpec">Specialization</p>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="doc-sidebar-nav">
+
+                    <button
+                        class="doc-nav-link active"
+                        data-tab="overview"
+                        onclick="switchDoctorTab('overview')"
+                    >
+                        <span class="icon">📊</span> Dashboard Overview
+                    </button>
+
+                    <button
+                        class="doc-nav-link"
+                        data-tab="appointments"
+                        onclick="switchDoctorTab('appointments')"
+                    >
+                        <span class="icon">📅</span> Appointments
+                    </button>
+
+                    <button
+                        class="doc-nav-link"
+                        data-tab="patient-history"
+                        onclick="switchDoctorTab('patient-history')"
+                    >
+                        <span class="icon">📋</span> Patient History
+                    </button>
+
+                    <button
+                        class="doc-nav-link"
+                        data-tab="profile"
+                        onclick="switchDoctorTab('profile')"
+                    >
+                        <span class="icon">👤</span> Doctor Profile
+                    </button>
+
+                    <div class="doc-sidebar-divider"></div>
+
+                    <button
+                        class="doc-nav-link patient-portal-link"
+                        onclick="showPage('dashboard')"
+                    >
+                        <span class="icon">🩺</span> Patient Portal
+                    </button>
+
+                    <button
+                        class="doc-nav-link doc-logout-link"
+                        onclick="logoutDoctor()"
+                    >
+                        <span class="icon">🚪</span> Logout
+                    </button>
+
+                </nav>
+
+            </aside>
+
+
+            <!-- Main Dashboard Area -->
+            <main class="doc-main-panel">
+
+                <div class="doc-topbar">
+                    <button class="doc-menu-btn" onclick="toggleDoctorSidebar()">☰</button>
+                    <h2 id="docTopPageTitle">Doctor Dashboard</h2>
+                    <div class="doc-status-pill">
+                        <span class="pulse-dot"></span>
+                        <span id="docTopBarName">Dr. Doctor</span>
+                    </div>
+                </div>
+
+
+                <!-- Tab 1: Overview -->
+                <div id="docTab-overview" class="doc-tab-view active">
+
+                    <div class="doc-welcome-banner">
+                        <div>
+                            <h1>Welcome, <span id="docWelcomeName">Doctor</span>! 👋</h1>
+                            <p>Here is your daily clinical practice and appointment summary.</p>
+                        </div>
+                        <button class="primary-btn" onclick="switchDoctorTab('appointments')">
+                            📅 Manage Today's Schedule
+                        </button>
+                    </div>
+
+                    <!-- Actual MongoDB Calculated Stats -->
+                    <div class="doc-stats-row">
+
+                        <div class="doc-stat-box blue">
+                            <div class="stat-icon-circle">📅</div>
+                            <div>
+                                <h3 id="statTotalAppointments">0</h3>
+                                <p>Total Appointments</p>
+                            </div>
+                        </div>
+
+                        <div class="doc-stat-box green">
+                            <div class="stat-icon-circle">🗓️</div>
+                            <div>
+                                <h3 id="statTodayAppointments">0</h3>
+                                <p>Today's Appointments</p>
+                            </div>
+                        </div>
+
+                        <div class="doc-stat-box orange">
+                            <div class="stat-icon-circle">⏳</div>
+                            <div>
+                                <h3 id="statPendingAppointments">0</h3>
+                                <p>Pending Appointments</p>
+                            </div>
+                        </div>
+
+                        <div class="doc-stat-box purple">
+                            <div class="stat-icon-circle">✅</div>
+                            <div>
+                                <h3 id="statCompletedAppointments">0</h3>
+                                <p>Completed Consultations</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Quick List: Today / Recent -->
+                    <div class="doc-card-container">
+                        <div class="doc-card-header">
+                            <h3>Today's & Upcoming Consultations</h3>
+                            <button class="text-link-btn" onclick="switchDoctorTab('appointments')">
+                                View Full Schedule →
+                            </button>
+                        </div>
+                        <div id="docOverviewUpcomingList">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Tab 2: Date-wise Appointment Management -->
+                <div id="docTab-appointments" class="doc-tab-view">
+
+                    <div class="doc-card-container">
+
+                        <div class="doc-card-header">
+                            <div>
+                                <h3>Date-wise Appointment Management</h3>
+                                <p class="text-muted">Filter by date or status to manage scheduled patient consultations.</p>
+                            </div>
+                        </div>
+
+                        <!-- Date & Status Filter Controls -->
+                        <div class="doc-filters-bar">
+
+                            <div class="filter-field">
+                                <label for="docDateFilter">Select Date:</label>
+                                <input
+                                    type="date"
+                                    id="docDateFilter"
+                                    onchange="loadDoctorAppointments()"
+                                >
+                            </div>
+
+                            <button class="secondary-btn btn-small" onclick="setDocDateFilterToday()">
+                                Today
+                            </button>
+
+                            <button class="secondary-btn btn-small" onclick="clearDocDateFilter()">
+                                All Dates
+                            </button>
+
+                            <div class="filter-field">
+                                <label for="docStatusFilter">Status:</label>
+                                <select id="docStatusFilter" onchange="loadDoctorAppointments()">
+                                    <option value="">All Statuses</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <!-- Appointment List -->
+                        <div id="doctorAppointmentsList">
+                            <!-- Rendered by JS -->
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Tab 3: Patient History Section -->
+                <div id="docTab-patient-history" class="doc-tab-view">
+
+                    <div class="doc-card-container">
+
+                        <div class="doc-card-header">
+                            <div>
+                                <h3>Patient Consultation History</h3>
+                                <p class="text-muted">Permanent records of all patients and repeat visits consulted by you.</p>
+                            </div>
+                        </div>
+
+                        <div class="history-search-row">
+                            <input
+                                type="text"
+                                id="docHistorySearchInput"
+                                placeholder="🔍 Search patient by name, email, or mobile number..."
+                                oninput="filterPatientHistoryList()"
+                            >
+                        </div>
+
+                        <div id="doctorPatientHistoryList">
+                            <!-- Rendered by JS -->
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Tab 4: Doctor Profile & Updates -->
+                <div id="docTab-profile" class="doc-tab-view">
+
+                    <div class="doc-card-container">
+
+                        <div class="doc-card-header">
+                            <div>
+                                <h3>Doctor Professional Profile</h3>
+                                <p class="text-muted">Update your degree, experience, hospital, and contact details. Updated info reflects on patient recommendations.</p>
+                            </div>
+                        </div>
+
+                        <form id="docProfileForm" onsubmit="updateDoctorProfile(event)">
+
+                            <div class="form-grid-2">
+
+                                <div>
+                                    <label class="input-label">Full Name *</label>
+                                    <input type="text" id="profDocName" required>
+                                </div>
+
+                                <div>
+                                    <label class="input-label">Email (Account ID)</label>
+                                    <input type="email" id="profDocEmail" disabled>
+                                </div>
+
+                                <div>
+                                    <label class="input-label">Phone Number *</label>
+                                    <input type="tel" id="profDocPhone" required>
+                                </div>
+
+                                <div>
+                                    <label class="input-label">Medical Degree *</label>
+                                    <input type="text" id="profDocDegree" placeholder="e.g. MBBS, MD, MS" required>
+                                </div>
+
+                                <div>
+                                    <label class="input-label">Specialization *</label>
+                                    <select id="profDocSpecialization" required>
+                                        <option value="Cardiologist">Cardiologist</option>
+                                        <option value="Dermatologist">Dermatologist</option>
+                                        <option value="Neurologist">Neurologist</option>
+                                        <option value="Orthopedic">Orthopedic</option>
+                                        <option value="Gynecologist">Gynecologist</option>
+                                        <option value="Pediatrician">Pediatrician</option>
+                                        <option value="General Physician">General Physician</option>
+                                        <option value="Psychiatrist">Psychiatrist</option>
+                                        <option value="ENT Specialist">ENT Specialist</option>
+                                        <option value="Ophthalmologist">Ophthalmologist</option>
+                                        <option value="Dentist">Dentist</option>
+                                        <option value="Endocrinologist">Endocrinologist</option>
+                                        <option value="Gastroenterologist">Gastroenterologist</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="input-label">Years of Experience *</label>
+                                    <input type="text" id="profDocExperience" required>
+                                </div>
+
+                                <div>
+                                    <label class="input-label">Currently Working Hospital Name *</label>
+                                    <input type="text" id="profDocHospitalName" required>
+                                </div>
+
+                                <div>
+                                    <label class="input-label">Hospital Location *</label>
+                                    <input type="text" id="profDocHospitalLocation" required>
+                                </div>
+
+                                <div class="full-grid-col">
+                                    <label class="input-label">Hospital Contact Number</label>
+                                    <input type="tel" id="profDocHospitalPhone" placeholder="e.g. 0831-2401122">
+                                </div>
+
+                                <div class="full-grid-col">
+                                    <label class="input-label">Professional Bio / About</label>
+                                    <textarea id="profDocAbout" rows="3"></textarea>
+                                </div>
+
+                            </div>
+
+                            <div class="doc-form-footer">
+                                <button type="submit" class="primary-btn">
+                                    Save Profile Changes
+                                </button>
+                                <span id="profUpdateMsg" class="success-text"></span>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CONSULTATION & PRESCRIPTION MODAL ================= -->
+
+    <div id="consultationModal" class="modal-overlay">
+
+        <div class="modal-card modal-consultation">
+
+            <div class="modal-header">
+                <h2>🩺 Patient Consultation & Prescription</h2>
+                <button class="modal-close-btn" onclick="closeConsultationModal()">✕</button>
+            </div>
+
+            <div class="modal-body">
+
+                <!-- Patient & Booking Overview (Compact) -->
+                <div class="consult-patient-summary">
+                    <div class="consult-patient-meta-row">
+                        <p><strong>Patient:</strong> <span id="consultPatientName"></span> (<span id="consultPatientAge"></span>)</p>
+                        <p><strong>Contact:</strong> <span id="consultPatientContact"></span></p>
+                        <p><strong>Scheduled:</strong> 📅 <span id="consultApptDate"></span> at <span id="consultApptTime"></span></p>
+                    </div>
+                    <div class="consult-statement-box">
+                        <strong>Patient's Stated Symptoms / Health Problem:</strong>
+                        <p id="consultPatientReason"></p>
+                    </div>
+                </div>
+
+                <!-- Scrollable / Compact Diagnosis & Notes Section -->
+                <div class="consult-top-scrollable">
+                    <div class="consult-dual-grid">
+                        <div class="consult-form-group">
+                            <label class="input-label">Clinical Diagnosis *</label>
+                            <textarea
+                                id="consultDiagnosis"
+                                rows="2"
+                                placeholder="Enter diagnosis (e.g. Acute Bronchitis, Type 2 Diabetes, Knee Ligament Sprain)..."
+                            ></textarea>
+                        </div>
+
+                        <div class="consult-form-group">
+                            <label class="input-label">Consultation Notes & Medical Advice</label>
+                            <textarea
+                                id="consultNotes"
+                                rows="2"
+                                placeholder="Clinical observation findings, patient advice, diet / exercise instructions, follow-up advice..."
+                            ></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prescription Section (Expanded & Spacious) -->
+                <div class="prescription-builder">
+                    <div class="rx-header">
+                        <div>
+                            <h3>℞ Prescription & Medicines</h3>
+                            <p class="text-muted" style="margin: 2px 0 0 0; font-size: 12px;">Add prescribed medicines with dosage, frequency, and instructions.</p>
+                        </div>
+                        <button type="button" class="secondary-btn btn-small" onclick="addPrescriptionRow()">
+                            + Add Medicine
+                        </button>
+                    </div>
+
+                    <div class="rx-column-labels">
+                        <span>Medicine Name *</span>
+                        <span>Dosage</span>
+                        <span>Frequency</span>
+                        <span>Duration</span>
+                        <span>Instructions</span>
+                        <span></span>
+                    </div>
+
+                    <div id="prescriptionItemsList" class="prescription-items-list">
+                        <!-- Dynamic Medicine Rows -->
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="secondary-btn" onclick="closeConsultationModal()">
+                    Cancel
+                </button>
+                <button type="button" class="primary-btn" onclick="submitCompletedConsultation()">
+                    ✅ Mark Appointment as Completed
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= PATIENT DETAILS & PREVIOUS HISTORY MODAL ================= -->
+
+    <div id="patientDetailsModal" class="modal-overlay">
+
+        <div class="modal-card modal-wide">
+
+            <div class="modal-header">
+                <h2>📋 Patient Medical Record & History</h2>
+                <button class="modal-close-btn" onclick="closePatientDetailsModal()">✕</button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="patient-profile-header">
+                    <div>
+                        <h2 id="modalPatientName">Patient Name</h2>
+                        <p id="modalPatientMeta">Age: 32 | Email: patient@test.com | Phone: 9876543210</p>
+                    </div>
+                </div>
+
+                <!-- Section: Current Appointment Statement -->
+                <div class="history-block current-block">
+                    <h4>📌 Current Appointment Statement</h4>
+                    <p id="modalCurrentReason">Symptoms / statement entered by patient.</p>
+                </div>
+
+                <!-- Section: Previous Medical History -->
+                <div class="history-block">
+                    <h4>📋 Patient Medical History Profile</h4>
+                    <div id="modalMedicalHistoryList">
+                        <p class="text-muted">Loading medical records...</p>
+                    </div>
+                </div>
+
+                <!-- Section: Previous Consultations & Prescriptions -->
+                <div class="history-block">
+                    <h4>🩺 Previous Consultations & Prescriptions with this Doctor</h4>
+                    <div id="modalPastConsultationsList">
+                        <p class="text-muted">Loading previous consultation records...</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="primary-btn" onclick="closePatientDetailsModal()">
+                    Close
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 Right Doc | Complete Healthcare & Doctor Recommendation System.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
