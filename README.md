@@ -18,24 +18,24 @@ Right_Doc is a web-based healthcare system that helps patients find suitable doc
 
 ##  Installation and Setup
 
-2. Install backend dependencies:
+1. Install backend dependencies:
    ```bash
    cd backend
    npm install
    ```
 
-3. Create a `.env` file inside the backend folder:
+2. Create a `.env` file inside the backend folder:
    ```env
    PORT=5000
    MONGO_URI=your_mongodb_connection_string
    ```
 
-4. Start the backend:
+3. Start the backend:
    ```bash
    npm run dev
    ```
 
-5. Open `frontend/index.html` using the VS Code Live Server extension.
+4. Open `frontend/index.html` using the VS Code Live Server extension.
 
 ##  Database
 MongoDB stores doctor details, patient information, appointments, medical history, and prescriptions.
